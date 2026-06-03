@@ -1147,6 +1147,17 @@ h3 {
   .lb-close { top: 10px; right: 10px; }
 }
 
+/* ---------- Show more button (under gallery / video grid) ---------- */
+.show-more-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+.btn.show-more {
+  min-width: 200px;
+}
+.btn.show-more[hidden] { display: none; }
+
 /* Make gallery items look interactive */
 .g-item {
   cursor: zoom-in;

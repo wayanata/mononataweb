@@ -44,6 +44,10 @@
       const items = gallery.querySelectorAll('.g-item, .v-item');
       if (!buttons.length || !items.length) return;
 
+      const limit = parseInt(gallery.dataset.limit, 10);
+      const showMoreBtn = scope.querySelector('[data-show-more]');
+      let isExpanded = !limit;
+
       const setActive = (activeBtn) => {
         buttons.forEach((b) => {
           const on = b === activeBtn;
@@ -54,14 +58,26 @@
 
       const applyFilter = (cat) => {
         const key = (cat || 'all').toLowerCase();
+        let matchCount = 0;
         items.forEach((it) => {
           const cats = (it.getAttribute('data-cat') || '')
             .toLowerCase()
             .split(/[\s/,]+/)
             .filter(Boolean);
-          const show = key === 'all' || cats.includes(key);
+          const matches = key === 'all' || cats.includes(key);
+          const withinLimit = isExpanded || matchCount < limit;
+          const show = matches && withinLimit;
           it.classList.toggle('is-hidden', !show);
+          if (matches) matchCount++;
         });
+        if (showMoreBtn) {
+          const hidden = !limit || isExpanded || matchCount <= limit;
+          showMoreBtn.hidden = hidden;
+          if (!hidden) {
+            const more = matchCount - limit;
+            showMoreBtn.textContent = `Show ${more} more`;
+          }
+        }
       };
 
       buttons.forEach((btn) => {
@@ -72,6 +88,14 @@
           applyFilter(cat);
         });
       });
+
+      if (showMoreBtn) {
+        showMoreBtn.addEventListener('click', () => {
+          isExpanded = true;
+          const active = bar.querySelector('.cat.is-active');
+          applyFilter(active ? active.dataset.filter : 'all');
+        });
+      }
 
       const defaultBtn = bar.querySelector('.cat.is-active') || buttons[0];
       if (defaultBtn) setActive(defaultBtn);

@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://i.ytimg.com">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="/assets/css/style.css?v=29" />
+  <link rel="stylesheet" href="/assets/css/style.css?v=30" />
 
   <!-- Structured Data: LocalBusiness -->
   <script type="application/ld+json">
@@ -396,7 +396,7 @@
           <button class="cat" data-filter="wedding" type="button">Wedding</button>
         </div>
 
-        <div class="gallery" data-gallery>
+        <div class="gallery" data-gallery data-limit="6">
           <div class="g-item portrait" data-cat="portrait">
             <div class="g-img"><img src="/assets/img/p5.png" width="600" height="800" loading="lazy" alt="Portrait photography — Bali" onerror="this.style.display='none'"></div>
           </div>
@@ -447,6 +447,9 @@
           </div>
         </div>
 
+        <div class="show-more-row">
+          <button class="btn show-more" type="button" data-show-more hidden>Show more</button>
+        </div>
         <p class="small" style="margin-top:12px;">Click any image to view full size. &mdash; and many others.</p>
       </div>
 
@@ -465,7 +468,7 @@
           <button class="cat" data-filter="villa" type="button">Villa</button>
         </div>
 
-        <div class="video-grid" data-gallery>
+        <div class="video-grid" data-gallery data-limit="6">
 
           <!-- Showreel (full width, autoplay via lazy-load) -->
           <div class="v-item" data-cat="showreel">
@@ -658,6 +661,9 @@
 
         </div>
 
+        <div class="show-more-row">
+          <button class="btn show-more" type="button" data-show-more hidden>Show more</button>
+        </div>
         <p class="small" style="margin-top:12px;">Click any thumbnail to play. &mdash; and many others.</p>
       </div>
     </section>
@@ -931,7 +937,7 @@
   <!-- Back to top -->
   <button class="to-top" type="button" data-to-top aria-label="Back to top">↑</button>
 
-  <script src="/assets/js/main.js?v=12"></script>
+  <script src="/assets/js/main.js?v=13"></script>
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>
